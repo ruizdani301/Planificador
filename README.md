@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# 💰 Planificador de Gastos
+ 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta aplicación permite llevar un control de presupuesto y gastos personales, mostrando un resumen de ingresos, gastos, y balance restante. Está desarrollada en **React + TypeScript** y organizada en componentes reutilizables.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Estructura del proyecto
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+src/
+├── componentes/ # Componentes principales de la interfaz
+│ ├── AmountDisplay.tsx → Muestra el total disponible, gastado y restante.
+│ ├── BudgetForm.tsx → Formulario para definir el presupuesto inicial.
+│ ├── BudgetTracker.tsx → Contenedor principal del presupuesto.
+│ ├── ErrorMessage.tsx → Muestra mensajes de error o validación.
+│ ├── ExpenseDetail.tsx → Detalle individual de un gasto.
+│ ├── ExpenseForm.tsx → Formulario para agregar nuevos gastos.
+│ ├── ExpenseList.tsx → Lista de todos los gastos registrados.
+│ ├── ExpenseModal.tsx → Modal para editar o agregar gastos.
+│ ├── FilterByCategory.tsx → Filtro de gastos por categoría.
+│
+├── context/
+│ ├── BudgetContext.tsx → Contexto global que maneja el estado del presupuesto.
+│
+├── data/
+│ ├── categories.ts → Lista de categorías disponibles para gastos.
+│
+├── hooks/
+│ ├── useBudget.ts → Hook personalizado para acceder al contexto del presupuesto.
+│
+├── reducers/
+│ ├── budget-reducer.ts → Reducer que define las acciones sobre el estado global.
+│
+├── types/
+│ ├── index.ts → Tipos y definiciones de TypeScript usados en toda la app.
+│
+├── utils/
+│ ├── index.ts → Funciones utilitarias (formateo de fechas, cálculos, etc.).
+│
+├── App.tsx → Punto principal de la aplicación.
+├── index.css → Estilos globales.
+├── main.tsx → Renderizado del componente raíz.
 ```
+---
+
+## 🧠 Lógica general
+
+1. **Context + Reducer:**  
+   Manejan el estado global del presupuesto (monto total, gastos, balance, etc.).
+
+2. **Hooks personalizados:**  
+   `useBudget` permite acceder fácilmente al contexto desde cualquier componente.
+
+3. **Componentes:**  
+   Cada parte visual (formulario, lista, resumen) está separada en un componente funcional con TypeScript.
+
+4. **Cálculos realizados:**  
+   - **Presupuesto restante:**  
+     ```ts
+     const remaining = budget - totalExpenses;
+     ```
+   - **Porcentaje gastado:**  
+     ```ts
+     const percentage = (totalExpenses / budget) * 100;
+     ```
+   - **Validación de campos vacíos:**  
+     ```ts
+     if (Object.values(expense).includes("")) {
+       setError("Todos los campos son obligatorios");
+     }
+     ```
+
+---
+
+## ⚙️ Tecnologías usadas
+
+- **React** (con TypeScript)
+- **Context API + useReducer**
+- **Vite** (para desarrollo rápido)
+- **CSS / Tailwind (opcional)** para estilos
+- **Local Storage** (para persistencia de datos)
+
+---
+
+## 🏃 Cómo ejecutar el proyecto
+
+```bash
+# Instalar dependencias
+npm install
+
+# Ejecutar el entorno de desarrollo
+npm run dev
